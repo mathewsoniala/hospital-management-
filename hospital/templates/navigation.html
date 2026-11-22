@@ -145,7 +145,7 @@
                     <a class="nav-link dropdown-toggle {% if request.resolver_match.url_name == 'view_doctor' %}active{% endif %}"
                        href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Doctor</a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Add Doctor</a></li>
+                        <li><a class="dropdown-item" href="{% url 'add_doctor' %}">Add Doctor</a></li>
                         <li><a class="dropdown-item" href="{% url 'view_doctor' %}">View Doctor</a></li>
                     </ul>
                 </li>
@@ -154,8 +154,8 @@
                     <a class="nav-link dropdown-toggle" href="#" role="button"
                        data-bs-toggle="dropdown" aria-expanded="false">Patient</a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Add Patient</a></li>
-                        <li><a class="dropdown-item" href="#">View Patient</a></li>
+                        <li><a class="dropdown-item" href="{%url 'add_patient' %}">Add Patient</a></li>
+                        <li><a class="dropdown-item" href="{% url 'view_patient' %}">View Patient</a></li>
                     </ul>
                 </li>
 
@@ -163,8 +163,8 @@
                     <a class="nav-link dropdown-toggle" href="#" role="button"
                        data-bs-toggle="dropdown" aria-expanded="false">Appointment</a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Add Appointment</a></li>
-                        <li><a class="dropdown-item" href="#">View Appointment</a></li>
+                        <li><a class="dropdown-item" href="{% url 'add_appointment' %}">Add Appointment</a></li>
+                        <li><a class="dropdown-item" href="{% url 'view_appointment' %}">View Appointment</a></li>
                     </ul>
                 </li>
 

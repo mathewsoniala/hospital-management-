@@ -1,28 +1,61 @@
 {% extends 'navigation.html' %}
 {% load static %}
-{% block body %}
 
-<div class="container" style="margin-top: 50px">
-    <h2 class="text-center">View Doctor</h2>
-    <br><br>
+{% block body %}
+<style>
+    /* Equal-width columns: fixed layout splits the width evenly */
+    #example {
+        table-layout: fixed;
+        width: 100% !important;
+    }
+
+    /* DataTables writes pixel widths onto each header cell; override them */
+    #example thead th {
+        width: 25% !important;
+    }
+
+    /* Same alignment for every column (DataTables right-aligns number columns by default) */
+    #example th,
+    #example td,
+    #example th.dt-type-numeric,
+    #example td.dt-type-numeric {
+        text-align: left !important;
+    }
+
+    /* Keep the sort arrow on the right of the heading for number columns too */
+    #example th.dt-type-numeric .dt-column-header {
+        flex-direction: row;
+    }
+
+    /* Long emails or names wrap instead of stretching the column */
+    #example td {
+        overflow-wrap: anywhere;
+    }
+</style>
+
+<div class="container" style="margin-top: 50px;">
+    <h2 class="text-center mb-5">View Doctor</h2>
+
     <table class="table table-hover" id="example">
         <thead>
-        <tr>
-             <th>Doctor ID</th>
-             <th>Doctor Name</th>
-             <th>Contact</th>
-             <th>Specialization</th>
-        </tr>
+            <tr>
+                <th>Doctor ID</th>
+                <th>Doctor Name</th>
+                <th>Contact</th>
+                <th>Specialization</th>
+                <th>Delete</th>
+            </tr>
         </thead>
         <tbody>
-        {% for i in doc %}
-        <tr>
-            <td>{{i.id}}</td>
-            <td>{{i.name}}</td>
-            <td>{{i.mobile}}</td>
-            <td>{{i.special}}</td>
-        </tr>
-        {% endfor %}
+            {% for i in doc %}
+            <tr>
+                <td>{{ i.id }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.mobile }}</td>
+                <td>{{ i.special }}</td>
+                <td><a href="{% url 'delete_doctor' i.id %}" onclick="return confirm('Are you sure?')" class="btn btn-danger">Delete</a></td>
+            </tr>
+            {% endfor %}
         </tbody>
     </table>
 </div>

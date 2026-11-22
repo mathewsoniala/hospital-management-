@@ -15,7 +15,7 @@ class Patient(models.Model):
     mobile = models.IntegerField(null=True)
     address = models.CharField(max_length=150)
 
-    def _str__(self):
+    def __str__(self):
         return self.name
 
 class Appointment(models.Model):

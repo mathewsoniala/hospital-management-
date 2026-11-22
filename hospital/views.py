@@ -1,50 +1,184 @@
-from django.shortcuts import render, redirect
-from django.contrib.auth.models import User
-from .models import *
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
+from .models import Doctor, Patient, Appointment
 
 
-# Create your views here.
+# ---------- Public pages ----------
 
 def About(request):
     return render(request, 'about.html')
 
 
-def Index(request):
-    if not request.user.is_staff:
-        return redirect('login')
-    return render(request, 'index.html')
+def Contact(request):
+    return render(request, 'contact.html')
+
+
+# ---------- Authentication ----------
 
 def Login(request):
-    error=""
-    if request.method=='POST':
-        u = request.POST['uname']
-        p = request.POST['pwd']
-        user = authenticate(username=u, password=p)
-        try:
-            if user.is_staff:
-                login(request,user)
-                error="no"
-            else:
-                error="yes"
-        except:
-                error="yes"
+    # Already logged in as staff? Go straight to the dashboard.
+    if request.user.is_authenticated and request.user.is_staff:
+        return redirect('home')
 
-    d = {'error' : error}
-    return render(request, 'login.html',d)
+    error = ""
+    if request.method == 'POST':
+        user = authenticate(
+            request,
+            username=request.POST.get('uname'),
+            password=request.POST.get('pwd'),
+        )
+        if user is not None and user.is_staff:
+            login(request, user)
+            return redirect('home')
+        error = "yes"
+
+    return render(request, 'login.html', {'error': error})
+
 
 def Logout_admin(request):
-    if not request.user.is_staff:
-        return redirect('login')
     logout(request)
     return redirect('login')
 
-def Contact(request):
-    return render(request, 'contact.html')
+
+# ---------- Dashboard ----------
+
+def Index(request):
+    if not request.user.is_staff:
+        return redirect('login')
+    doctors = Doctor.objects.all()
+    paients = Patient.objects.all()
+    appointments = Appointment.objects.all()
+
+    d = 0;
+    p = 0;
+    a = 0;
+
+    for i in doctors:
+        d += 1
+    for i in paients:
+        p += 1
+    for i in appointments:
+        a += 1
+
+    d1 = {'d': d, 'p': p, 'a':a}
+
+    return render(request, 'index.html', d1)
+
+
+# ---------- Doctors ----------
 
 def View_Doctor(request):
     if not request.user.is_staff:
         return redirect('login')
     doc = Doctor.objects.all()
-    d = {'doc': doc}
-    return render(request, 'view_doctor.html', d)
+    return render(request, 'view_doctor.html', {'doc': doc})
+
+
+def Add_Doctor(request):
+    if not request.user.is_staff:
+        return redirect('login')
+
+    error = ""
+    if request.method == 'POST':
+        try:
+            Doctor.objects.create(
+                name=request.POST.get('name'),
+                mobile=request.POST.get('contact'),
+                special=request.POST.get('special'),
+            )
+            error = "no"
+        except Exception as e:
+            print("Add_Doctor error:", e)  # real reason shows in your terminal
+            error = "yes"
+
+    return render(request, 'add_doctor.html', {'error': error})
+
+
+def Delete_Doctor(request, pid):
+    if not request.user.is_staff:
+        return redirect('login')
+    doctor = get_object_or_404(Doctor, id=pid)
+    doctor.delete()
+    return redirect('view_doctor')
+
+
+# ---------- Patients ----------
+
+def View_Patient(request):
+    if not request.user.is_staff:
+        return redirect('login')
+    pat = Patient.objects.all()
+    return render(request, 'view_patient.html', {'pat': pat})
+
+
+def Add_Patient(request):
+    if not request.user.is_staff:
+        return redirect('login')
+
+    error = ""
+    if request.method == 'POST':
+        try:
+            Patient.objects.create(
+                name=request.POST.get('name'),
+                gender=request.POST.get('gender'),
+                mobile=request.POST.get('mobile'),
+                address=request.POST.get('address'),
+            )
+            error = "no"
+        except Exception as e:
+            print("Add_Patient error:", e)
+            error = "yes"
+
+    return render(request, 'add_patient.html', {'error': error})
+
+
+def Delete_Patient(request, pid):
+    if not request.user.is_staff:
+        return redirect('login')
+    patient = get_object_or_404(Patient, id=pid)
+    patient.delete()
+    return redirect('view_patient')
+
+
+# ---------- Appointments ----------
+
+def View_Appointment(request):
+    if not request.user.is_staff:
+        return redirect('login')
+    appoint = Appointment.objects.select_related('doctor', 'patient').all()
+    return render(request, 'view_appointment.html', {'appoint': appoint})
+
+
+def Add_Appointment(request):
+    if not request.user.is_staff:
+        return redirect('login')
+
+    error = ""
+    doctors = Doctor.objects.all()
+    patients = Patient.objects.all()  # was Doctor.objects.all() before
+
+    if request.method == 'POST':
+        try:
+            doctor = Doctor.objects.get(id=request.POST.get('doctor'))
+            patient = Patient.objects.get(id=request.POST.get('patient'))
+            Appointment.objects.create(
+                doctor=doctor,
+                patient=patient,
+                date=request.POST.get('date'),
+                time=request.POST.get('time'),
+            )
+            error = "no"
+        except Exception as e:
+            print("Add_Appointment error:", e)
+            error = "yes"
+
+    context = {'doctor': doctors, 'patient': patients, 'error': error}
+    return render(request, 'add_appointment.html', context)
+
+
+def Delete_Appointment(request, pid):
+    if not request.user.is_staff:
+        return redirect('login')
+    appointment = get_object_or_404(Appointment, id=pid)
+    appointment.delete()
+    return redirect('view_appointment')

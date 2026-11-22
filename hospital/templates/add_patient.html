@@ -1,0 +1,40 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+
+<div  class="container py-5" style="max-width: 600px;">
+    <h2 class="text-center">Add Patient</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label>Patient Name</label>
+        <input type="text" class="form-control mb-3" name="name" required>
+        <label>Gender</label>
+        <br>
+        <input type="radio"  name="gender" value="Male">Male
+        <input type="radio"  name="gender" value="Female">Female
+        <br>
+        <label>Mobile</label>
+        <input type="text" class="form-control mb-3" name="mobile" required>
+        <label>Address</label>
+        <input type="text" class="form-control mb-3" name="address" required>
+        <br>
+        <input type="submit" value="Submit" class="form-control btn btn-primary">
+    </form>
+</div>
+
+{% if error == "no" %}
+<script>
+    alert('Record Saved Successfully');
+    window.location=('{% url 'view_patient' %}');
+</script>
+
+{% endif %}
+
+{% if error == "yes" %}
+<script>
+    alert('Something went wrong, Try Again');
+</script>
+
+{% endif %}
+
+{% endblock %}

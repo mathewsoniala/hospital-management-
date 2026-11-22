@@ -1,0 +1,51 @@
+{% extends 'navigation.html' %}
+{% load static %}
+
+{% block body %}
+
+<div class="container py-5" style="max-width: 600px;">
+    <h2 class="text-center mb-4">Add Appointment</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label class="form-label">Doctor Name</label>
+        <select name="doctor" class="form-control mb-3" required>
+            <option value="" disabled selected>Select a doctor</option>
+            {% for i in doctor %}
+            <option value="{{ i.id }}">{{ i.name }} [{{ i.id }}]</option>
+            {% endfor %}
+        </select>
+
+        <label class="form-label">Patient Name</label>
+        <select name="patient" class="form-control mb-3" required>
+            <option value="" disabled selected>Select a patient</option>
+            {% for i in patient %}
+            <option value="{{ i.id }}">{{ i.name }} [{{ i.id }}]</option>
+            {% endfor %}
+        </select>
+
+        <label class="form-label">Date</label>
+        <input type="date" class="form-control mb-3" name="date" required>
+
+        <label class="form-label">Time</label>
+        <input type="time" class="form-control mb-4" name="time" required>
+
+        <input type="submit" value="Submit" class="form-control btn btn-primary">
+    </form>
+</div>
+
+{% if error == "no" %}
+<script>
+    alert('Record Saved Successfully');
+    window.location = "{% url 'view_appointment' %}";
+</script>
+{% endif %}
+
+{% if error == "yes" %}
+<script>
+    alert('Something went wrong, Try Again');
+</script>
+{% endif %}
+
+{% endblock %}
