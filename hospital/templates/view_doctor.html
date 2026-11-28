@@ -53,10 +53,154 @@
                 <td>{{ i.name }}</td>
                 <td>{{ i.mobile }}</td>
                 <td>{{ i.special }}</td>
-                <td><a href="{% url 'delete_doctor' i.id %}" onclick="return confirm('Are you sure?')" class="btn btn-danger">Delete</a></td>
+                <td class="action-btns">
+                    {# data-* attributes carry this row's full details to the modals #}
+                    <button type="button" class="btn btn-sm btn-dark text-white"
+                            data-bs-toggle="modal"
+                            data-bs-target="#viewModal"
+                            data-id="{{ i.id }}"
+                            data-name="{{ i.name }}"
+                            data-mobile="{{ i.mobile|default_if_none:'' }}"
+                            data-special="{{ i.special }}"
+                            title="View" aria-label="View {{ i.name }}">
+                        <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm "
+                            data-bs-toggle="modal"
+                            data-bs-target="#editModal"
+                            data-id="{{ i.id }}"
+                            data-name="{{ i.name }}"
+                            data-mobile="{{ i.mobile|default_if_none:'' }}"
+                            data-special="{{ i.special }}"
+                            title="Edit" aria-label="Edit {{ i.name }}">
+                        <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-danger"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteModal"
+                            data-id="{{ i.id }}"
+                            data-name="{{ i.name }}"
+                            title="Delete" aria-label="Delete {{ i.name }}">
+                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                    </button>
+                </td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
+
+<!-- ================= VIEW MODAL ================= -->
+<div class="modal fade" id="viewModal" tabindex="-1" aria-labelledby="viewModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header hms-header">
+                <h5 class="modal-title" id="viewModalLabel"><i class="fa-solid fa-eye me-2"></i>Doctor Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-4"><div class="detail-label">ID</div><div class="detail-value" id="v-id"></div></div>
+                    <div class="col-8"><div class="detail-label">Name</div><div class="detail-value" id="v-name"></div></div>
+                    <div class="col-8"><div class="detail-label">Contact</div><div class="detail-value" id="v-mobile"></div></div>
+                    <div class="col-12"><div class="detail-label">Special</div><div class="detail-value" id="v-special"></div></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= EDIT MODAL ================= -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <form method="post" id="editForm" action="">
+                {% csrf_token %}
+                <div class="modal-header hms-header">
+                    <h5 class="modal-title" id="editModalLabel"><i class="fa-solid fa-pen-to-square me-2"></i>Edit Doctor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="e-name" class="form-label">Doctor Name</label>
+                    <input type="text" id="e-name" name="name" class="form-control mb-3" maxlength="50" required>
+
+                    <label for="e-mobile" class="form-label">Contact</label>
+                    <input type="text" id="e-mobile" name="mobile" class="form-control mb-3">
+
+                    <label for="e-special" class="form-label">Special</label>
+                    <input type="text" id="e-special" name="special" class="form-control mb-3" maxlength="150" required>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ================= DELETE MODAL ================= -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form method="post" id="deleteForm" action="">
+                {% csrf_token %}
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="deleteModalLabel"><i class="fa-solid fa-triangle-exclamation me-2"></i>Delete Doctor</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-1">Are you sure you want to delete <strong id="d-name"></strong>?</p>
+                    <p class="text-secondary mb-0">This also removes their appointments and cannot be undone.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Yes, delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        // URL templates: the trailing 0 is swapped for the real doctor ID
+        var editUrl = "{% url 'edit_doctor' 0 %}";
+        var deleteUrl = "{% url 'delete_doctor' 0 %}";
+
+        function withId(template, id) {
+            return template.replace(/0\/$/, id + '/');
+        }
+
+        // VIEW: fill in the read-only details
+        document.getElementById('viewModal').addEventListener('show.bs.modal', function (event) {
+            var d = event.relatedTarget.dataset;
+            document.getElementById('v-id').textContent = d.id;
+            document.getElementById('v-name').textContent = d.name;
+            document.getElementById('v-mobile').textContent = d.mobile || '-';
+            document.getElementById('v-special').textContent = d.special;
+        });
+
+        // EDIT: pre-fill the form and point it at this doctor
+        document.getElementById('editModal').addEventListener('show.bs.modal', function (event) {
+            var d = event.relatedTarget.dataset;
+            document.getElementById('editForm').action = withId(editUrl, d.id);
+            document.getElementById('e-name').value = d.name;
+            document.getElementById('e-mobile').value = d.mobile;
+            document.getElementById('e-special').value = d.special;
+        });
+
+        // DELETE: show the name and point the form at this doctor
+        document.getElementById('deleteModal').addEventListener('show.bs.modal', function (event) {
+            var d = event.relatedTarget.dataset;
+            document.getElementById('deleteForm').action = withId(deleteUrl, d.id);
+            document.getElementById('d-name').textContent = d.name;
+        });
+    })();
+</script>
+
 {% endblock %}

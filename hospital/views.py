@@ -78,7 +78,7 @@ def Index(request):
 @staff_required
 def View_Doctor(request):
     doc = Doctor.objects.all()
-    return render(request, 'view_doctor.html', {'doc': doc})
+    return render(request, 'view_Doctor.html', {'doc': doc})
 
 
 @staff_required
@@ -93,18 +93,36 @@ def Add_Doctor(request):
             )
             error = "no"
         except Exception as e:
-            print("Add_Doctor error:", e)  # real reason shows in your terminal
+            print("Add_Doctor error:", e)
             error = "yes"
 
     return render(request, 'add_doctor.html', {'error': error})
 
 
 @staff_required
-def Delete_Doctor(request, pid):
+def Edit_Doctor(request, pid):
     doctor = get_object_or_404(Doctor, id=pid)
-    doctor.delete()
+    if request.method == 'POST':
+        try:
+            doctor.name = request.POST.get('name')
+            doctor.mobile = request.POST.get('mobile')
+            doctor.special = request.POST.get('special')
+            doctor.save()
+            messages.success(request, f"{doctor.name} was updated successfully.")
+        except Exception as e:
+            print("Edit_Doctor error:", e)
+            messages.error(request, "Could not save the changes. Please check the details and try again.")
     return redirect('view_doctor')
 
+
+@staff_required
+@require_POST
+def Delete_Doctor(request, pid):
+    doctor = get_object_or_404(Doctor, id=pid)
+    name = doctor.name
+    doctor.delete()
+    messages.success(request, f"{name} was deleted.")
+    return redirect('view_doctor')
 
 # ---------- Patients (staff only) ----------
 
@@ -163,18 +181,21 @@ def Delete_Patient(request, pid):
 
 # ---------- Appointments (staff only) ----------
 
+# ---------- Appointments (staff only) ----------
+
 @staff_required
 def View_Appointment(request):
-    appoint = Appointment.objects.select_related('doctor', 'patient').all()
-    return render(request, 'view_appointment.html', {'appoint': appoint})
+    context = {
+        'appoint': Appointment.objects.select_related('doctor', 'patient').all(),
+        'doctor': Doctor.objects.all(),     # for the edit modal's dropdown
+        'patient': Patient.objects.all(),   # for the edit modal's dropdown
+    }
+    return render(request, 'view_appointment.html', context)
 
 
 @staff_required
 def Add_Appointment(request):
     error = ""
-    doctors = Doctor.objects.all()
-    patients = Patient.objects.all()
-
     if request.method == 'POST':
         try:
             doctor = Doctor.objects.get(id=request.POST.get('doctor'))
@@ -190,13 +211,35 @@ def Add_Appointment(request):
             print("Add_Appointment error:", e)
             error = "yes"
 
-    context = {'doctor': doctors, 'patient': patients, 'error': error}
+    context = {
+        'doctor': Doctor.objects.all(),
+        'patient': Patient.objects.all(),
+        'error': error,
+    }
     return render(request, 'add_appointment.html', context)
 
 
 @staff_required
+def Edit_Appointment(request, pid):
+    appointment = get_object_or_404(Appointment, id=pid)
+    if request.method == 'POST':
+        try:
+            appointment.doctor = Doctor.objects.get(id=request.POST.get('doctor'))
+            appointment.patient = Patient.objects.get(id=request.POST.get('patient'))
+            appointment.date = request.POST.get('date')
+            appointment.time = request.POST.get('time')
+            appointment.save()
+            messages.success(request, "Appointment updated successfully.")
+        except Exception as e:
+            print("Edit_Appointment error:", e)
+            messages.error(request, "Could not save the changes. Please check the details and try again.")
+    return redirect('view_appointment')
+
+
+@staff_required
+@require_POST
 def Delete_Appointment(request, pid):
     appointment = get_object_or_404(Appointment, id=pid)
     appointment.delete()
+    messages.success(request, "The appointment was deleted.")
     return redirect('view_appointment')
-

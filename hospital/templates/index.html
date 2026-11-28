@@ -126,7 +126,7 @@
                 <div class="stat-card stat-doctors">
                     <i class="fa-solid fa-user-doctor bg-icon" aria-hidden="true"></i>
                     <div class="label">Doctors</div>
-                    <div class="count">{{ d }}</div>
+                    <div class="count">{{ doctor_count }}</div>
                     <a class="btn-view" href="{% url 'view_doctor' %}">View all</a>
                     <a class="btn-add" href="{% url 'add_doctor' %}"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add</a>
                 </div>
@@ -136,7 +136,7 @@
                 <div class="stat-card stat-patients">
                     <i class="fa-solid fa-bed-pulse bg-icon" aria-hidden="true"></i>
                     <div class="label">Patients</div>
-                    <div class="count">{{ p }}</div>
+                    <div class="count">{{ patient_count }}</div>
                     <a class="btn-view" href="{% url 'view_patient' %}">View all</a>
                     <a class="btn-add" href="{% url 'add_patient' %}"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add</a>
                 </div>
@@ -146,13 +146,13 @@
                 <div class="stat-card stat-appointments">
                     <i class="fa-solid fa-calendar-check bg-icon" aria-hidden="true"></i>
                     <div class="label">Appointments</div>
-                    <div class="count">{{ a }}</div>
+                    <div class="count">{{ appointment_count }}</div>
                     <a class="btn-view" href="{% url 'view_appointment' %}">View all</a>
                     <a class="btn-add" href="{% url 'add_appointment' %}"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add</a>
                 </div>
             </div>
 
         </div>
-    </section>
+    </section>e
 </main>
 {% endblock %}

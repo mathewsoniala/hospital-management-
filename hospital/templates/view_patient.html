@@ -95,24 +95,34 @@
                 <td class="action-btns">
                     {# data-* attributes carry this row's full details to the modals #}
                     <button type="button" class="btn btn-sm btn-dark text-white"
-                            data-bs-toggle="modal" data-bs-target="#viewModal"
-                            data-id="{{ i.id }}" data-name="{{ i.name }}" data-gender="{{ i.gender }}"
-                            data-mobile="{{ i.mobile|default_if_none:'' }}" data-address="{{ i.address }}"
+                            data-bs-toggle="modal"
+                            data-bs-target="#viewModal"
+                            data-id="{{ i.id }}"
+                            data-name="{{ i.name }}"
+                            data-gender="{{ i.gender }}"
+                            data-mobile="{{ i.mobile|default_if_none:'' }}"
+                            data-address="{{ i.address }}"
                             data-description="{{ i.description }}"
                             title="View" aria-label="View {{ i.name }}">
                         <i class="fa-solid fa-eye" aria-hidden="true"></i>
                     </button>
                     <button type="button" class="btn btn-sm "
-                            data-bs-toggle="modal" data-bs-target="#editModal"
-                            data-id="{{ i.id }}" data-name="{{ i.name }}" data-gender="{{ i.gender }}"
-                            data-mobile="{{ i.mobile|default_if_none:'' }}" data-address="{{ i.address }}"
+                            data-bs-toggle="modal"
+                            data-bs-target="#editModal"
+                            data-id="{{ i.id }}"
+                            data-name="{{ i.name }}"
+                            data-gender="{{ i.gender }}"
+                            data-mobile="{{ i.mobile|default_if_none:'' }}"
+                            data-address="{{ i.address }}"
                             data-description="{{ i.description }}"
                             title="Edit" aria-label="Edit {{ i.name }}">
                         <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
                     </button>
                     <button type="button" class="btn btn-sm btn-danger"
-                            data-bs-toggle="modal" data-bs-target="#deleteModal"
-                            data-id="{{ i.id }}" data-name="{{ i.name }}"
+                            data-bs-toggle="modal"
+                            data-bs-target="#deleteModal"
+                            data-id="{{ i.id }}"
+                            data-name="{{ i.name }}"
                             title="Delete" aria-label="Delete {{ i.name }}">
                         <i class="fa-solid fa-trash" aria-hidden="true"></i>
                     </button>
