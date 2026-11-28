@@ -34,4 +34,5 @@ urlpatterns = [
     path('view_appointment/', View_Appointment, name='view_appointment'),
     path('delete_appointment(?p<int:pid>)', Delete_Appointment, name='delete_appointment'),
     path('add_appointment/', Add_Appointment, name='add_appointment'),
+    path('edit_patient/<int:pid>/', Edit_Patient, name='edit_patient'),
 ]

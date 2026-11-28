@@ -91,7 +91,8 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark hms-navbar sticky-top">
     <div class="container">
-        <a class="navbar-brand" href="{% url 'home' %}">
+        {# Staff: logo goes to the dashboard. Public: logo goes to About. #}
+        <a class="navbar-brand" href="{% if request.user.is_staff %}{% url 'home' %}{% else %}{% url 'about' %}{% endif %}">
             <i class="fa-solid fa-hospital me-2"></i>Hospital Management System
         </a>
 
@@ -104,15 +105,11 @@
         <div class="collapse navbar-collapse" id="myMenu">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
 
+                {# ---------- Public visitors: About and Contact only (no Login link) ---------- #}
                 {% if not request.user.is_staff %}
                 <li class="nav-item">
-                    <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">
-                        <i class="fa-solid fa-house me-1"></i>Home
-                    </a>
-                </li>
-                <li class="nav-item">
                     <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">
-                        <i class="fa-solid fa-circle-info me-1"></i>About
+                        <i class="fa-solid fa-house me-1"></i>Home
                     </a>
                 </li>
                 <li class="nav-item">
@@ -122,6 +119,7 @@
                 </li>
                 {% endif %}
 
+                {# ---------- Staff only ---------- #}
                 {% if request.user.is_staff %}
                 <li class="nav-item">
                     <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">
@@ -141,7 +139,7 @@
                     <a class="nav-link dropdown-toggle" href="#" role="button"
                        data-bs-toggle="dropdown" aria-expanded="false">Patient</a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="{%url 'add_patient' %}">Add Patient</a></li>
+                        <li><a class="dropdown-item" href="{% url 'add_patient' %}">Add Patient</a></li>
                         <li><a class="dropdown-item" href="{% url 'view_patient' %}">View Patient</a></li>
                     </ul>
                 </li>
