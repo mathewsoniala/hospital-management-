@@ -1,40 +1,158 @@
 {% extends 'navigation.html' %}
 {% load static %}
-{% block body %}
 
+{% block body %}
 <style>
-   .rounded{
-      border-top: 10px solid lightblue;
-      border-radius: 5px
-   }
-    .mydivstyle {
-        padding: 1.5rem 1rem;
-        border-radius: 0.75rem;
+    /* ---------- Header ---------- */
+    .dash-header {
+        background: linear-gradient(135deg, var(--hms-deep) 0%, var(--hms-deep-hover) 100%);
+        color: #fff;
+        padding: 3rem 0 5rem;
+    }
+
+    .dash-header .eyebrow {
+        color: var(--hms-accent);
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    /* ---------- Stat cards ---------- */
+    .dash-cards { margin-top: -3rem; }
+
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+        height: 100%;
+        border-radius: 1rem;
+        padding: 1.75rem 1.5rem 1.5rem;
+        color: #fff;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
         transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .mydivstyle:hover {
-        box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.3);
-        transform: translateY(-20px);
+
+    .stat-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Large faded icon in the corner */
+    .stat-card .bg-icon {
+        position: absolute;
+        right: -10px;
+        bottom: -18px;
+        font-size: 7rem;
+        opacity: 0.15;
+        pointer-events: none;
+    }
+
+    .stat-doctors      { background: linear-gradient(145deg, #0f766e, #14a89b); }
+    .stat-patients     { background: linear-gradient(145deg, #be185d, #e0457f); }
+    .stat-appointments { background: linear-gradient(145deg, #4338ca, #6d63e8); }
+
+    .stat-card .label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.9;
+    }
+
+    .stat-card .count {
+        font-size: 3.25rem;
+        font-weight: 700;
+        line-height: 1.1;
+        margin: 0.25rem 0 1.25rem;
+    }
+
+    /* Links: no underline anywhere */
+    .stat-card a { text-decoration: none; }
+
+    .stat-card .btn-view,
+    .stat-card .btn-add {
+        display: inline-block;
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.45rem 1rem;
+        border-radius: 50rem;
+        text-decoration: none;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .stat-card .btn-view {
+        background: #fff;
+        color: #1f2937;
+    }
+
+    .stat-card .btn-view:hover { background: #f1f5f9; transform: translateY(-2px); }
+
+    .stat-card .btn-add {
+        background: rgba(255, 255, 255, 0.2);
+        color: #fff;
+        margin-left: 0.4rem;
+    }
+
+    .stat-card .btn-add:hover { background: rgba(255, 255, 255, 0.32); color: #fff; }
+
+    .stat-card a:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .stat-card, .stat-card .btn-view { transition: none; }
+        .stat-card:hover, .stat-card .btn-view:hover { transform: none; }
     }
 </style>
 
-<div class="container" style="margin-top: 50px">
-    <h2 class="text-center mb-5">Admin Dashboard</h2>
+<main>
+    <!-- Header -->
+    <header class="dash-header">
+        <div class="container">
+            <span class="eyebrow">Admin Dashboard</span>
+            <h1 class="display-6 fw-bold mb-1">Welcome back, {{ request.user.username }}</h1>
+            <p class="mb-0" style="color: rgba(255, 255, 255, 0.85);">
+                Here is a quick overview of your hospital records.
+            </p>
+        </div>
+    </header>
 
-    <div class="row">
-        <div class="col-sm-4 text-center mydivstyle">
-            <h2 style="color: blue">{{d}}</h2>
-            <a href="{% url 'view_doctor' %}"><h4 style="color: red">Doctors</h4>
-            <hr class="rounded"></a>
+    <!-- Stat cards -->
+    <section class="container dash-cards pb-5" aria-label="Overview">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="stat-card stat-doctors">
+                    <i class="fa-solid fa-user-doctor bg-icon" aria-hidden="true"></i>
+                    <div class="label">Doctors</div>
+                    <div class="count">{{ d }}</div>
+                    <a class="btn-view" href="{% url 'view_doctor' %}">View all</a>
+                    <a class="btn-add" href="{% url 'add_doctor' %}"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card stat-patients">
+                    <i class="fa-solid fa-bed-pulse bg-icon" aria-hidden="true"></i>
+                    <div class="label">Patients</div>
+                    <div class="count">{{ p }}</div>
+                    <a class="btn-view" href="{% url 'view_patient' %}">View all</a>
+                    <a class="btn-add" href="{% url 'add_patient' %}"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card stat-appointments">
+                    <i class="fa-solid fa-calendar-check bg-icon" aria-hidden="true"></i>
+                    <div class="label">Appointments</div>
+                    <div class="count">{{ a }}</div>
+                    <a class="btn-view" href="{% url 'view_appointment' %}">View all</a>
+                    <a class="btn-add" href="{% url 'add_appointment' %}"><i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add</a>
+                </div>
+            </div>
+
         </div>
-        <div class="col-sm-4 text-center mydivstyle">
-            <h2 style="color: blue">{{p}}</h2>
-            <a href="{% url 'view_patient' %}"><h4 style="color: red">Patients</h4><hr class="rounded"></a>
-        </div>
-        <div class="col-sm-4 text-center mydivstyle">
-            <h2 style="color: blue">{{p}}</h2>
-            <a href="{% url 'view_appointment' %}"><h4 style="color: red">Appointments</h4><hr class="rounded"></a>
-        </div>
-    </div>
-</div>
+    </section>
+</main>
 {% endblock %}

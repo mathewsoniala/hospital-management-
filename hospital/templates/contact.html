@@ -3,55 +3,186 @@
 
 {% block body %}
 <style>
-    .mydivstyle {
-        padding: 1.5rem 1rem;
-        border-radius: 0.75rem;
+    /* ---------- Header ---------- */
+    .contact-header {
+        background: linear-gradient(135deg, var(--hms-deep) 0%, var(--hms-deep-hover) 100%);
+        color: #fff;
+        padding: 3.5rem 0 5.5rem;
+        text-align: center;
+    }
+
+    .contact-header .eyebrow {
+        display: inline-block;
+        color: var(--hms-accent);
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+    }
+
+    /* ---------- Cards ---------- */
+    .contact-cards {
+        margin-top: -3.5rem;
+    }
+
+    .contact-card {
+        height: 100%;
+        padding: 2rem 1.25rem;
+        border-radius: 1rem;
+        color: #fff;
+        text-align: center;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
         transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .mydivstyle:hover {
-        box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.3);
+    .contact-card:hover {
         transform: translateY(-8px);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+    }
+
+    /* One colour per card (white text passes contrast on all four) */
+    .card-phone   { background: linear-gradient(145deg, #0f766e, #14a89b); }
+    .card-email   { background: linear-gradient(145deg, #be185d, #e0457f); }
+    .card-address { background: linear-gradient(145deg, #b45309, #e08a1e); }
+    .card-hours   { background: linear-gradient(145deg, #4338ca, #6d63e8); }
+
+    .contact-icon {
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 1rem;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+    }
+
+    .contact-card h2 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-card p {
+        margin-bottom: 0;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-card a {
+        color: #fff;
+        text-decoration: none;
+    }
+
+    .contact-card a:hover {
+        color: #fff;
+        text-decoration: none;
+        opacity: 0.85;
+    }
+
+    .contact-card a:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+
+    /* ---------- Quick actions ---------- */
+    .quick-actions .btn {
+        font-weight: 600;
+        padding: 0.7rem 1.4rem;
+        border-radius: 50rem;
+        border: 0;
+        color: #fff;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quick-actions .btn:hover {
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-phone   { background: #0f766e; }
+    .btn-email   { background: #be185d; }
+    .btn-address { background: #b45309; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .contact-card, .quick-actions .btn { transition: none; }
+        .contact-card:hover, .quick-actions .btn:hover { transform: none; }
     }
 </style>
 
-<div class="container" style="margin-top: 50px;">
-    <h2 class="text-center">Contact Us</h2>
+<main>
+    <!-- Header -->
+    <header class="contact-header">
+        <div class="container">
+            <span class="eyebrow">We'd love to hear from you</span>
+            <h1 class="display-5 fw-bold mb-2">Contact Us</h1>
+            <p class="lead mb-0" style="color: rgba(255, 255, 255, 0.85);">
+                Questions, appointments or feedback? Choose the way that suits you best.
+            </p>
+        </div>
+    </header>
 
-    <div class="row mt-5 text-center g-4">
-        <div class="col-lg-3 col-sm-6">
-            <div class="mydivstyle h-100">
-                <h4><i class="fa-solid fa-square-phone me-2"></i>Contact</h4>
-                <p class="mt-3 fw-bold">
-                    <a class="text-danger" href="tel:+254796728773">+254 796 728 773</a>
-                </p>
+    <!-- Contact cards -->
+    <section class="container contact-cards" aria-label="Contact details">
+        <div class="row g-4">
+            <div class="col-lg-3 col-sm-6">
+                <div class="contact-card card-phone">
+                    <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+                    <h2>Call Us</h2>
+                    <p><a href="tel:+254796728773">+254 796 728 773</a></p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="contact-card card-email">
+                    <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
+                    <h2>Send an E-mail</h2>
+                    <p><a href="mailto:mathewsonialaodoyo@gmail.com">mathewsonialaodoyo@gmail.com</a></p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="contact-card card-address">
+                    <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+                    <h2>Visit Our Office</h2>
+                    <p>
+                        <a href="https://www.google.com/maps/dir//Kinyanjui+Primary+School/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x182f1a368f5cbf45:0x45bba6b00cd28805?sa=X&amp;ved=1t:57443&amp;ictx=111"
+                           target="_blank" rel="noopener noreferrer">Armour Tech</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-sm-6">
+                <div class="contact-card card-hours">
+                    <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></div>
+                    <h2>Office Hours</h2>
+                    <p>9:00 AM &ndash; 7:00 PM</p>
+                </div>
             </div>
         </div>
+    </section>
 
-        <div class="col-lg-3 col-sm-6">
-            <div class="mydivstyle h-100">
-                <h4><i class="fa-solid fa-envelope me-2"></i>Send e-mail</h4>
-                <p class="mt-3 fw-bold">
-                    <a class="text-danger" href="mailto:mathewsonialaodoyo@gmail.com">mathewsonialaodoyo@gmail.com</a>
-                </p>
-            </div>
+    <!-- Quick actions -->
+    <section class="container py-5 my-lg-3 text-center quick-actions" aria-label="Quick actions">
+        <h2 class="h3 fw-bold mb-2" style="color: var(--hms-deep);">Prefer a quick shortcut?</h2>
+        <p class="text-secondary mb-4">Tap a button and we'll open the right app for you.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a class="btn btn-phone" href="tel:+254796728773">
+                <i class="fa-solid fa-phone me-2" aria-hidden="true"></i>Call now
+            </a>
+            <a class="btn btn-email" href="mailto:mathewsonialaodoyo@gmail.com">
+                <i class="fa-solid fa-envelope me-2" aria-hidden="true"></i>Email us
+            </a>
+            <a class="btn btn-address"
+               href="https://www.google.com/maps/dir//Kinyanjui+Primary+School/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x182f1a368f5cbf45:0x45bba6b00cd28805?sa=X&amp;ved=1t:57443&amp;ictx=111"
+               target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-diamond-turn-right me-2" aria-hidden="true"></i>Get directions
+            </a>
         </div>
-
-        <div class="col-lg-3 col-sm-6">
-            <div class="mydivstyle h-100">
-                <h4><i class="fa-solid fa-location-dot me-2"></i>Office Address</h4>
-                <p class="mt-3 fw-bold">
-                    <a class="text-danger" href="https://www.google.com/maps/dir//Kinyanjui+Primary+School/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x182f1a368f5cbf45:0x45bba6b00cd28805?sa=X&ved=1t:57443&ictx=111">Armour Tech</a>
-                </p>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-sm-6">
-            <div class="mydivstyle h-100">
-                <h4><i class="fa-solid fa-clock me-2"></i>Office Hours</h4>
-                <p class="mt-3 fw-bold text-danger">9:00 AM - 7:00 PM</p>
-            </div>
-        </div>
-    </div>
-</div>
+    </section>
+</main>
 {% endblock %}

@@ -51,8 +51,8 @@
             <tr>
                 <td>{{ i.doctor }}</td>
                 <td>{{ i.patient }}</td>
-                <td>{{ i.date1 }}</td>
-                <td>{{ i.time1 }}</td>
+                <td>{{ i.date }}</td>
+                <td>{{ i.time }}</td>
                 <td><a href="{% url 'delete_appointment' i.id %}" onclick="return confirm('Are you sure?')" class="btn btn-danger">Delete</a></td>
             </tr>
             {% endfor %}
